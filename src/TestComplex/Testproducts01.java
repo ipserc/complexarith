@@ -1,6 +1,7 @@
 package TestComplex;
 
 import com.ipserc.arith.matrixcomplex.MatrixComplex;
+import com.ipserc.arith.vectorcomplex.VectorComplex;
 
 public class Testproducts01 {
 
@@ -15,7 +16,7 @@ public class Testproducts01 {
 		
 		aMat.initMatrixRandomInt(4);
 		bMat.initMatrixRandomInt(4);
-		resultMat = aMat.tensorprod(bMat);
+		resultMat = new VectorComplex(aMat).tensorprod(new VectorComplex(bMat));
 		resultMat.println("tensorprod");
 		resultMat = aMat.kroneckerprod(bMat);
 		resultMat.println("kroneckerprod");
