@@ -19,7 +19,7 @@ import com.ipserc.arith.quantum.TimeEvolution;
  * Audit of BlochSphere.java (vector()/fromVector()/plotTrajectory()) -- candidate "visualizacion
  * (esfera de Bloch)" of the Rol Fisica/Mecanica Cuantica roadmap catalogued at the close of the
  * Trigesimosexta sesion. Uses the established reflection technique (redirect
- * SimpleGnuplot.cachedExe to a decoy .bat that captures the script) to verify the plot's generated
+ * SimpleGnuplot.cachedExe to a decoy script, .bat or .sh, that captures it) to verify the plot's generated
  * script by text, without opening any window.
  */
 public class ScratchQuantum_BlochSphereAudit01 {
@@ -123,19 +123,27 @@ public class ScratchQuantum_BlochSphereAudit01 {
 		check("unitary time evolution keeps the Bloch vector exactly on the sphere's surface", unitaryStaysOnSurfaceOk);
 
 		// 9. plotTrajectory() script verification (no window opened): redirect cachedExe to a decoy
-		//    .bat that captures stdin, confirm the sphere wireframe + trajectory + equal-axes setting
-		//    all appear in the generated script.
+		//    (.bat on Windows, .sh elsewhere) that captures stdin, confirm the sphere wireframe +
+		//    trajectory + equal-axes setting all appear in the generated script.
 		File captured = File.createTempFile("blochsphere_script", ".txt");
 		captured.deleteOnExit();
-		File decoyBat = File.createTempFile("findstr_decoy", ".bat");
-		decoyBat.deleteOnExit();
-		try (PrintWriter w = new PrintWriter(decoyBat)) {
-			w.println("@echo off");
-			w.println("C:\\Windows\\System32\\findstr.exe \"^\" > \"" + captured.getAbsolutePath() + "\"");
+		boolean windows = System.getProperty("os.name", "").startsWith("Windows");
+		File decoy = File.createTempFile("gnuplot_decoy", windows ? ".bat" : ".sh");
+		decoy.deleteOnExit();
+		try (PrintWriter w = new PrintWriter(decoy)) {
+			if (windows) {
+				w.println("@echo off");
+				w.println("C:\\Windows\\System32\\findstr.exe \"^\" > \"" + captured.getAbsolutePath() + "\"");
+			} else {
+				w.print("#!/bin/sh\ncat > '" + captured.getAbsolutePath() + "'\n");
+			}
+		}
+		if (!windows && !decoy.setExecutable(true)) {
+			throw new IllegalStateException("Cannot make the gnuplot decoy executable: " + decoy);
 		}
 		Field cachedExeField = SimpleGnuplot.class.getDeclaredField("cachedExe");
 		cachedExeField.setAccessible(true);
-		cachedExeField.set(null, decoyBat.getAbsolutePath());
+		cachedExeField.set(null, decoy.getAbsolutePath());
 
 		double[][] trajectory = { {0, 0, 1}, {0.3, 0, 0.9}, {0.5, 0, 0.7}, {0.6, 0, 0.5} };
 		BlochSphere.plotTrajectory("Bloch sphere audit", trajectory, SimpleGnuplot.e_syncMode.SYNC);
