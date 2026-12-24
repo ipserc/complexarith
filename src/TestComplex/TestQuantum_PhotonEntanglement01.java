@@ -50,7 +50,7 @@ public class TestQuantum_PhotonEntanglement01 {
 		}
 
 		// 2. Correlacion perfecta (ANTIcorrelacion) en la base H/V, disparo a disparo -- mismo
-		// patron que TestQubitMeasure01.verificar_correlacion_ghz(), aqui con solo 2 fotones:
+		// patron que TestQuantum_QubitMeasure01.verificar_correlacion_ghz(), aqui con solo 2 fotones:
 		// medir el fotonA en H/V ya determina el resultado del fotonB (el OPUESTO), sin haberlo
 		// tocado.
 		Complex.printLineText(1, 90, "2. Anticorrelacion perfecta en la base H/V: midiendo ambos fotones " + shots + " veces, disparo a disparo.", true, false);
