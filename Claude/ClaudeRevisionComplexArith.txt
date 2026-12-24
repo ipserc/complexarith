@@ -12857,3 +12857,17 @@ Por donde seguir: 1) git fetch; git status -sb. 2) Seguir con preguntas sobre Te
 
 [Seccion "Quincuagesimosegunda sesion" en ComplexArithRev.md, este bloque DIA 26 y memoria; commit de Claude/ + push.
 Por donde seguir: 1) git fetch; git status -sb. 2) Preguntas sobre TestQuantum_BeamSplitter01. 3) Pendiente: generalizar el test a entrada |0> o |1>. 4) Ficheros por decidir: LICENSE.md (AGPL) vs LICENSE (MIT), TestRoots.java.desktop, Claude_Talks.txt, Claude/Prompts.txt, quantum_doc/Experimentos/.]
+
+❯ ejecuta alguno para que lo vea
+
+[TestQuantum_QFTBridge01: 12/12, 6 ventanas de gnuplot. BlochSphereAudit01 fallaba en Linux (.bat).]
+
+❯ sí adáptalo
+❯ sí, adapta las tres y haz push
+
+[4 auditorias de graficos adaptadas (GnuplotDecoy): 12/12, 7/7, 24/24, 19/19. Commits 3e631c5 y 75032c7, pusheados.]
+
+❯ guarda el contexto y haz push
+
+[Apartado 5 en la sesion 52 de ComplexArithRev.md, este anadido al DIA 26 y memoria; commit de Claude/ + push.
+El punto de retomada no cambia.]
