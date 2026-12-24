@@ -2,7 +2,6 @@ package TestComplex;
 
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.List;
@@ -20,13 +19,13 @@ import com.ipserc.arith.signal.Fourier;
  * the requested label in the gnuplot {@code title '...'} clause instead of the default
  * {@code "Series N"}, WITHOUT launching a real gnuplot window -- {@link SimpleGnuplot}'s cached
  * executable path is redirected (via reflection on its private {@code cachedExe} field) to a tiny
- * {@code findstr "^"} batch script that just copies stdin (the generated script) to a fixed file
+ * script (see {@code GnuplotDecoy}) that just copies stdin (the generated script) to a file
  * and exits immediately, so {@code SYNC} mode calls return right away and the exact text gnuplot
  * would have received can be inspected afterwards.
  */
 public class ScratchNamedSeriesAudit01 {
 	static int ok = 0, total = 0;
-	static final File CAPTURE = new File("C:\\cygwin64\\tmp\\claude\\C--Users-josel-workspace-eclipse-complexarith-github\\3f9ebec3-0e3e-499d-95d8-0655dfd19761\\scratchpad\\captured_script.txt");
+	static File capture;
 
 	static void check(String name, boolean cond) {
 		total++;
@@ -35,15 +34,13 @@ public class ScratchNamedSeriesAudit01 {
 	}
 
 	static void redirectGnuplotToFake() throws Exception {
-		Field f = SimpleGnuplot.class.getDeclaredField("cachedExe");
-		f.setAccessible(true);
-		f.set(null, "C:\\cygwin64\\tmp\\claude\\C--Users-josel-workspace-eclipse-complexarith-github\\3f9ebec3-0e3e-499d-95d8-0655dfd19761\\scratchpad\\fakegnuplot.bat");
+		capture = GnuplotDecoy.install();
 	}
 
 	static String readAndClearCapture() throws IOException {
-		if (!CAPTURE.isFile()) return "";
-		String content = new String(Files.readAllBytes(CAPTURE.toPath()));
-		CAPTURE.delete();
+		if (!capture.isFile()) return "";
+		String content = new String(Files.readAllBytes(capture.toPath()));
+		capture.delete();
 		return content;
 	}
 

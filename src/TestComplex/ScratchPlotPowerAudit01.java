@@ -2,7 +2,6 @@ package TestComplex;
 
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -25,8 +24,8 @@ import com.ipserc.arith.polynom.Polynom;
  */
 public class ScratchPlotPowerAudit01 {
 	static int ok = 0, total = 0;
-	static final String SCRATCH = "C:\\cygwin64\\tmp\\claude\\C--Users-josel-workspace-eclipse-complexarith-github\\e65d032d-9e70-4546-84cf-618d11e3f7fa\\scratchpad\\";
-	static final File CAPTURE = new File(SCRATCH + "captured_script.txt");
+	static final String SCRATCH = System.getProperty("java.io.tmpdir") + File.separator;
+	static File capture;
 
 	static void check(String name, boolean cond) {
 		total++;
@@ -35,15 +34,13 @@ public class ScratchPlotPowerAudit01 {
 	}
 
 	static void redirectGnuplotToFake() throws Exception {
-		Field f = SimpleGnuplot.class.getDeclaredField("cachedExe");
-		f.setAccessible(true);
-		f.set(null, SCRATCH + "fakegnuplot.bat");
+		capture = GnuplotDecoy.install();
 	}
 
 	static String readAndClearCapture() throws IOException {
-		if (!CAPTURE.isFile()) return "";
-		String content = new String(Files.readAllBytes(CAPTURE.toPath()));
-		CAPTURE.delete();
+		if (!capture.isFile()) return "";
+		String content = new String(Files.readAllBytes(capture.toPath()));
+		capture.delete();
 		return content;
 	}
 
@@ -54,7 +51,7 @@ public class ScratchPlotPowerAudit01 {
 		double[][] seriesA = { { 0, 0 }, { 1, 1 } };
 		MatrixComplexPlot.plotSeriesSync("default path", MatrixComplexPlot.e_lineStyle.LINES, seriesA);
 		String sDefault = readAndClearCapture();
-		check("Default path still emits 'set terminal windows'", sDefault.contains("set terminal windows"));
+		check("Default path still uses the platform default terminal", GnuplotDecoy.hasDefaultTerminal(sDefault));
 		check("Default path emits NO 'set output'", !sDefault.contains("set output"));
 		check("Default path term clause has no 'with' fragment (no style requested)",
 				!sDefault.matches("(?s).*'-' title 'Series 1' with.*"));
@@ -106,7 +103,7 @@ public class ScratchPlotPowerAudit01 {
 		check("MatrixComplexPlot CanvasOptions -> 'set key top left'", sMc.contains("set key top left"));
 		check("MatrixComplexPlot CanvasOptions -> raw postInit label", sMc.contains("set label 'origin' at 0,0"));
 		check("MatrixComplexPlot NamedSeries style -> 'linecolor rgb ''blue'''", sMc.contains("linecolor rgb 'blue'"));
-		check("MatrixComplexPlot CanvasOptions path still gets the default terminal", sMc.contains("set terminal windows"));
+		check("MatrixComplexPlot CanvasOptions path still gets the default terminal", GnuplotDecoy.hasDefaultTerminal(sMc));
 
 		// --- Polynom: CanvasOptions passthrough reaches through PolynomPlot ---
 		Polynom poly = new Polynom(1);
@@ -115,7 +112,7 @@ public class ScratchPlotPowerAudit01 {
 		poly.plotSync(pointsX, "polynom canvas options", polyOptions);
 		String sPoly = readAndClearCapture();
 		check("Polynom.plotSync(...,CanvasOptions) -> 'set yrange [-5:5]'", sPoly.contains("set yrange [-5:5]"));
-		check("Polynom.plotSync(...,CanvasOptions) path still gets the default terminal", sPoly.contains("set terminal windows"));
+		check("Polynom.plotSync(...,CanvasOptions) path still gets the default terminal", GnuplotDecoy.hasDefaultTerminal(sPoly));
 
 		Polynom polyExport = new Polynom(1);
 		CanvasOptions exportOptions = new CanvasOptions().withOutputFile(SCRATCH + "polyexport.png");

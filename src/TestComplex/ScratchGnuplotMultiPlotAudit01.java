@@ -2,8 +2,6 @@ package TestComplex;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.lang.reflect.Field;
 import java.nio.file.Files;
 
 import com.ipserc.arith.plot.GnuplotMultiPlot;
@@ -14,7 +12,7 @@ import com.ipserc.arith.plot.SimpleGnuplot;
  * Audit of GnuplotMultiPlot -- the "multiplot en la capa de plotting" candidate, deferred several
  * sessions when this plotting layer was first designed (see the class's own Javadoc for why). No
  * window is opened: same reflection-redirect technique as ScratchBlochSphereAudit01/
- * ScratchPlotPowerAudit01 (SimpleGnuplot.cachedExe pointed at a decoy .bat that captures the script
+ * ScratchPlotPowerAudit01 (SimpleGnuplot.cachedExe pointed at a decoy script that captures the script
  * it receives over stdin instead of actually launching gnuplot).
  * <p>
  * Check 1 is the load-bearing regression check for the SimpleGnuplot refactor this class needed
@@ -26,20 +24,9 @@ public class ScratchGnuplotMultiPlotAudit01 {
 
 	static int ok = 0, fail = 0;
 	static File captured;
-	static File decoyBat;
 
 	static void redirectGnuplotToFake() throws Exception {
-		captured = File.createTempFile("multiplot_script", ".txt");
-		captured.deleteOnExit();
-		decoyBat = File.createTempFile("findstr_decoy", ".bat");
-		decoyBat.deleteOnExit();
-		try (PrintWriter w = new PrintWriter(decoyBat)) {
-			w.println("@echo off");
-			w.println("C:\\Windows\\System32\\findstr.exe \"^\" > \"" + captured.getAbsolutePath() + "\"");
-		}
-		Field f = SimpleGnuplot.class.getDeclaredField("cachedExe");
-		f.setAccessible(true);
-		f.set(null, decoyBat.getAbsolutePath());
+		captured = GnuplotDecoy.install();
 	}
 
 	static String readAndClearCapture() throws IOException {
@@ -62,7 +49,7 @@ public class ScratchGnuplotMultiPlotAudit01 {
 		single.plot(SimpleGnuplot.e_syncMode.SYNC);
 		String singleScript = readAndClearCapture();
 		String expectedSingle = "set title 'Single'\n"
-				+ "set terminal windows\n"
+				+ GnuplotDecoy.DEFAULT_TERMINAL_LINE
 				+ "plot '-' title 'line'\n"
 				+ "0.0 0.0 \n1.0 1.0 \n"
 				+ "e\n"
@@ -84,7 +71,8 @@ public class ScratchGnuplotMultiPlotAudit01 {
 		panelB.addPlot(new double[][] { { 0, 1 }, { 1, 0 } }, "seriesB", new PlotStyle("red", 2, null, null, "lines"));
 		mp.plot(SimpleGnuplot.e_syncMode.SYNC);
 		String twoPanelScript = readAndClearCapture();
-		boolean twoPanelOk = countOccurrences(twoPanelScript, "set terminal windows") == 1
+		boolean twoPanelOk = GnuplotDecoy.hasDefaultTerminal(twoPanelScript)
+				&& countOccurrences(twoPanelScript, "set terminal windows") <= 1
 				&& countOccurrences(twoPanelScript, "set multiplot layout 1,2 title 'Comparativa'") == 1
 				&& countOccurrences(twoPanelScript, "plot '-'") == 2
 				&& countOccurrences(twoPanelScript, "set title 'Panel A'") == 1
