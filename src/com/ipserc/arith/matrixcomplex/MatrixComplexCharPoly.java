@@ -212,7 +212,7 @@ class MatrixComplexCharPoly {
 
 		for (row = 0; row < rowLen; ++row)
 			for (col = 0; col < colLen; ++col) {
-				cofactor.complexMatrix[row][col] = m.cofactors(row, col).determinant().times(((col+row)&1)==0?1:-1);
+				cofactor.complexMatrix[row][col] = m.minor(row, col).determinant().times(((col+row)&1)==0?1:-1);
 			}
 		return cofactor;
 	}

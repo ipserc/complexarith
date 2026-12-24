@@ -19,8 +19,13 @@ public class MatrixComplex {
 	public Complex[][] complexMatrix;
 	
 	final static String HEADINFO = "MatrixComplex --- INFO: ";
-	private final static String VERSION = "1.79 (2026_0926_1200)";
+	private final static String VERSION = "1.80 (2026_1224_1132)";
 	/* VERSION Release Note
+	 *
+	 * 1.80 (2026_1224_1132)
+	 * cofactor() (MatrixComplexCharPoly): bug real arreglado -- calculaba el determinante de
+	 * cofactors(fila, col), que alterna signos dentro de la submatriz, en vez del menor
+	 * minor(fila, col). adjugate()/adjunct() no cumplian A*adj(A) = det(A)*I.
 	 *
 	 * 1.79 (2026_0926_1200)
 	 * println(caption) añade una línea en blanco tras el volcado (edición en paralelo del
