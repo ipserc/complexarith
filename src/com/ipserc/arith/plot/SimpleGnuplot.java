@@ -231,7 +231,10 @@ public class SimpleGnuplot {
 	// of repeated ~20 times across MatrixComplexPlot/PolynomPlot) as the implicit default when
 	// neither setOutputFile(String) nor setTerminal(String) was called -- byte-identical script
 	// output for every caller that never touches those 2 new methods.
-	static final String DEFAULT_TERMINAL = "set terminal windows";
+	// "windows" only exists in the Windows build of gnuplot: elsewhere it leaves the terminal as
+	// "unknown" and nothing is drawn, so there gnuplot's own default terminal is left untouched.
+	static final String DEFAULT_TERMINAL =
+			System.getProperty("os.name", "").startsWith("Windows") ? "set terminal windows" : "";
 
 	private String buildScript() {
 		StringBuilder sb = new StringBuilder();
