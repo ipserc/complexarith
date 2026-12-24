@@ -12871,3 +12871,8 @@ Por donde seguir: 1) git fetch; git status -sb. 2) Preguntas sobre TestQuantum_B
 
 [Apartado 5 en la sesion 52 de ComplexArithRev.md, este anadido al DIA 26 y memoria; commit de Claude/ + push.
 El punto de retomada no cambia.]
+
+❯ Hazme un resumen de la jornada de hoy y lo metes en un .md. Paramos por ahora. Guarda todo el contexto. Actualiza todos los archivos, documentos, planes, reglas, workflows, skills que tengas y la memoria del proyecto. Recuerda todo lo que has aprendido. Haz push de todos los commits, si es necesario. Cuando vuelva a conectar me recuerdas por donde seguir.
+
+[Claude/Resumen_2026_1224.md creado; GuiaPlotting.md, sesion 52 (apartado 6) y memoria actualizados; todo src/ compila; commit de Claude/ + push.
+El punto de retomada no cambia.]

@@ -13,7 +13,7 @@ p.getPostInit().add("set terminal windows");
 
 Eso era también el único sitio donde se podía tocar cosas como el rango del eje Y, el color de una serie o exportar a fichero — y no había manera de llegar hasta ahí desde fuera. Ahora:
 
-- Ese bloque **ya no hace falta escribirlo** — es el comportamiento por defecto de `SimpleGnuplot` cuando no le dices lo contrario.
+- Ese bloque **ya no hace falta escribirlo** — es el comportamiento por defecto de `SimpleGnuplot` cuando no le dices lo contrario. (Desde el 24/12/2026, `set terminal windows` solo se emite en Windows; en Linux se usa el terminal por defecto de gnuplot, porque con `windows` las gráficas salían vacías.)
 - Hay **2 objetos nuevos** para pedir lo que antes no se podía pedir:
   - **`PlotStyle`** — el aspecto de UNA serie/curva (color, grosor, tipo de línea, tipo de punto).
   - **`CanvasOptions`** — configuración del lienzo entero (rango de ejes, posición de la leyenda, `pm3d`, anotaciones, exportar a fichero...).
