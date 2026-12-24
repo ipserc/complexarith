@@ -12815,3 +12815,45 @@ Por donde lo dejamos:
 
 [Sesion solo de preguntas, sin codigo. Seccion "Quincuagesimoprimera sesion" en ComplexArithRev.md, este bloque DIA 25 y memoria actualizados; commit de Claude/ + push.
 Por donde seguir: 1) git fetch; git status -sb. 2) Seguir con preguntas sobre TestQuantum_BeamSplitter01. 3) Pendiente aceptado: generalizar el test a entrada |0> o |1> (oraculo cos^2/sin^2 y visibilidad de las dos salidas en el paso 6). 4) Decisiones pendientes: LICENSE.md, .odt con ':', TestRoots.java.desktop, Claude_Talks.txt, Claude/Prompts.txt. 5) Candidatos: Fock con imperfecciones combinadas, HOM 3 fotones DFT 3x3, doble rendija, HOM en 16_experimentos_guiados.md.]
+
+
+
+========================================================================================================================================
+#
+#	24/12/2026 DIA 26 - Linux Mint 22: graficas vacias, adjugate() y .odt danado
+#
+========================================================================================================================================
+
+❯ Complex Arith - Continuamos con el proyecto. Recupera TODO el contexto.
+
+[Contexto recuperado. Commit del comentario pendiente en TestQuantum_PhotonEntanglement01.]
+
+❯ He actualizao Linus Mint a 2 (wilma) comprueba que todo funciona y actualiza lo que veas que es necesario
+
+[Mint 22. 19 programas sin FAIL. Arreglado: 'set terminal windows' dejaba las graficas vacias en Linux. Sin instalar paquetes. 2 tests antiguos no compilaban.]
+
+❯ Sí adapta los que no compilan
+
+[matesJosete y Testproducts01 adaptados; todo src/ compila. Detectado que adjugate() era erroneo.]
+
+❯ Sí, corrige cofactor() con minor() y compruébalo
+
+[MatrixComplex 1.80. A*adj = det*I en 1008 matrices: antes 999 fallos, despues 0.]
+
+❯ haz push de los 4 commits
+
+[Push 5c42d7c..2fa3c25.]
+
+❯ qué decisión?
+
+[Explicados uno a uno los ficheros pendientes. Descubierto que el .odt del repositorio estaba danado.]
+
+❯ sí, repara el .odt con la copia íntegra
+❯ haz push
+
+[Commit c3461f3, pusheado.]
+
+❯ guarda el contexto, resume la sesión y haz push
+
+[Seccion "Quincuagesimosegunda sesion" en ComplexArithRev.md, este bloque DIA 26 y memoria; commit de Claude/ + push.
+Por donde seguir: 1) git fetch; git status -sb. 2) Preguntas sobre TestQuantum_BeamSplitter01. 3) Pendiente: generalizar el test a entrada |0> o |1>. 4) Ficheros por decidir: LICENSE.md (AGPL) vs LICENSE (MIT), TestRoots.java.desktop, Claude_Talks.txt, Claude/Prompts.txt, quantum_doc/Experimentos/.]
